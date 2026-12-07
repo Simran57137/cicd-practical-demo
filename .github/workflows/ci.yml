@@ -1,27 +1,19 @@
-name: Website CI Pipeline
+
+name: Day 4 Practical
 
 on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
-
   workflow_dispatch:
 
-
 jobs:
-  test:
+  first-job:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: First step
+        run: echo "This is my first job"
 
-      - name: Check website file
-        run: test -f index.html
-
-      - name: Verify website content
-        run: grep -q "Hello from my CI/CD project" index.html
+  second-job:
+    needs: first-job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second step
+        run: echo "This job runs after first job"
