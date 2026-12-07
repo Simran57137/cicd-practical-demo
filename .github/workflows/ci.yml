@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: First step
-        run: ech "This is my first job"
+        run: echo "This is my first job"
 
   second-job:
     needs: first-job
